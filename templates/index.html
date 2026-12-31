@@ -1,11 +1,87 @@
-NASA Earthdata Satellite Viewer
-NASA Earthdata Satellite Viewer
-Explore Landsat HLS satellite imagery
-Get Satellite Image
-{% if error %}
-{{ error }}
-{% endif %}
-{% if scene %}
-Selected Scene: {{ scene }}
-500 × 500 Satellite Image
-{% endif %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NASA Earthdata Satellite Viewer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #172b4d;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 8px;
+        }
+
+        button {
+            background: #174ea6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 750px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>NASA Earthdata Satellite Viewer</h1>
+    <p>Explore Landsat HLS satellite imagery</p>
+
+    <form method="POST">
+
+        <input type="number" step="any"
+               name="latitude" placeholder="Latitude" required>
+
+        <input type="number" step="any"
+               name="longitude" placeholder="Longitude" required>
+
+        <button type="submit">Get Satellite Image</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if scene %}
+
+        <h3>Selected Scene: {{ scene }}</h3>
+
+        <div class="card">
+            <h3>500 × 500 Satellite Image</h3>
+
+            <img
+                src="{{ url_for('static', filename='landsat_rgb_500.png') }}"
+                alt="500 by 500 Landsat satellite image">
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
