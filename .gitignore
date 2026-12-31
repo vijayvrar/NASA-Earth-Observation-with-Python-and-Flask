@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.netrc
+
+# Generated satellite data and images
+output/
+static/*.png
+static/*.tif
+static/*.jp2
+
+# Local/editor files
+.vscode/
+.idea/
+.DS_Store
