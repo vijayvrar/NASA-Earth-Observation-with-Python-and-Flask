@@ -1,0 +1,6 @@
+earthaccess
+rasterio
+numpy
+Pillow
+Flask
+python-dotenv
